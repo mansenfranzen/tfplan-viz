@@ -1,0 +1,21 @@
+{
+  "name": "Python with UV",
+  "image": "ghcr.io/astral-sh/uv:bookworm",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "hashicorp.terraform",
+        "ms-vscode.vscode-speech"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": true
+        }
+      }
+    }
+  },
+  "postCreateCommand": "uv --version && git config --global --add safe.directory /workspaces/specit"
+}
