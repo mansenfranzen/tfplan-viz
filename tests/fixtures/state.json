@@ -1,0 +1,131 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.0",
+  "serial": 5,
+  "lineage": "abc123-def456-ghi789",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "network",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "abc123",
+            "input": "vpc-main",
+            "output": "vpc-main",
+            "triggers_replace": null
+          },
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "subnet_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "def456",
+            "input": "subnet-a",
+            "output": "subnet-a",
+            "triggers_replace": null
+          },
+          "dependencies": [
+            "terraform_data.network"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "subnet_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "ghi789",
+            "input": "subnet-b",
+            "output": "subnet-b",
+            "triggers_replace": null
+          },
+          "dependencies": [
+            "terraform_data.network"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "instance",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "jkl012",
+            "input": "{\"subnet\":\"subnet-a\",\"name\":\"web-server\"}",
+            "output": "{\"subnet\":\"subnet-a\",\"name\":\"web-server\"}",
+            "triggers_replace": null
+          },
+          "dependencies": [
+            "terraform_data.network",
+            "terraform_data.subnet_a"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "db_instance",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "mno345",
+            "input": "db-vpc-main",
+            "output": "db-vpc-main",
+            "triggers_replace": null
+          },
+          "dependencies": [
+            "terraform_data.network"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "db_replica",
+      "provider": "provider[\"registry.terraform.io/hashicorp/terraform\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "pqr678",
+            "input": "replica-db-vpc-main",
+            "output": "replica-db-vpc-main",
+            "triggers_replace": null
+          },
+          "dependencies": [
+            "module.database.terraform_data.db_instance",
+            "terraform_data.network"
+          ]
+        }
+      ]
+    }
+  ]
+}

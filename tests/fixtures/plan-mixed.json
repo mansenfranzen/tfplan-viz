@@ -1,0 +1,179 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.0",
+  "resource_changes": [
+    {
+      "address": "terraform_data.network",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "network",
+      "provider_name": "registry.terraform.io/hashicorp/terraform",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "abc123",
+          "input": "vpc-main",
+          "output": "vpc-main"
+        },
+        "after": {
+          "id": "abc123",
+          "input": "vpc-main",
+          "output": "vpc-main"
+        },
+        "after_unknown": {},
+        "before_sensitive": false,
+        "after_sensitive": false
+      }
+    },
+    {
+      "address": "terraform_data.subnet_a",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "subnet_a",
+      "provider_name": "registry.terraform.io/hashicorp/terraform",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "def456",
+          "input": "subnet-a",
+          "output": "subnet-a"
+        },
+        "after": {
+          "id": "def456",
+          "input": "subnet-a-updated",
+          "output": "subnet-a-updated"
+        },
+        "after_unknown": {},
+        "before_sensitive": false,
+        "after_sensitive": false
+      }
+    },
+    {
+      "address": "terraform_data.subnet_b",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "subnet_b",
+      "provider_name": "registry.terraform.io/hashicorp/terraform",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "id": "ghi789",
+          "input": "subnet-b",
+          "output": "subnet-b"
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": false,
+        "after_sensitive": false
+      }
+    },
+    {
+      "address": "terraform_data.instance",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "instance",
+      "provider_name": "registry.terraform.io/hashicorp/terraform",
+      "change": {
+        "actions": [
+          "create",
+          "delete"
+        ],
+        "before": {
+          "id": "jkl012",
+          "input": "{\"subnet\":\"subnet-a\",\"name\":\"web-server\"}",
+          "output": "{\"subnet\":\"subnet-a\",\"name\":\"web-server\"}"
+        },
+        "after": {
+          "input": "{\"subnet\":\"subnet-a-updated\",\"name\":\"web-server-v2\"}",
+          "triggers_replace": null
+        },
+        "after_unknown": {
+          "id": true,
+          "output": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": false
+      }
+    },
+    {
+      "address": "null_resource.new_resource",
+      "mode": "managed",
+      "type": "null_resource",
+      "name": "new_resource",
+      "provider_name": "registry.terraform.io/hashicorp/null",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "triggers": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": false
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "terraform_data.network",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "network",
+          "expressions": {}
+        },
+        {
+          "address": "terraform_data.subnet_a",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "subnet_a",
+          "depends_on": [
+            "terraform_data.network"
+          ],
+          "expressions": {}
+        },
+        {
+          "address": "terraform_data.subnet_b",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "subnet_b",
+          "depends_on": [
+            "terraform_data.network"
+          ],
+          "expressions": {}
+        },
+        {
+          "address": "terraform_data.instance",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "instance",
+          "expressions": {
+            "input": {
+              "references": [
+                "terraform_data.subnet_a.output"
+              ]
+            }
+          }
+        },
+        {
+          "address": "null_resource.new_resource",
+          "mode": "managed",
+          "type": "null_resource",
+          "name": "new_resource",
+          "expressions": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,50 +1,109 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                           SYNC IMPACT REPORT                                   ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║ Version Change: N/A → 1.0.0 (Initial ratification)                            ║
+║                                                                                ║
+║ Added Principles:                                                              ║
+║   • I. Testability - Test-first development, comprehensive coverage           ║
+║   • II. Readability - Self-documenting code, clear naming conventions         ║
+║   • III. Code Quality - Static analysis, consistent standards                 ║
+║   • IV. Simplicity - YAGNI, minimal complexity, single responsibility         ║
+║                                                                                ║
+║ Added Sections:                                                                ║
+║   • Quality Gates - PR/review requirements, coverage thresholds               ║
+║   • Governance - Amendment procedures, versioning policy                      ║
+║                                                                                ║
+║ Templates Compatibility:                                                       ║
+║   ✅ plan-template.md - Constitution Check section aligns with principles     ║
+║   ✅ spec-template.md - User story testing aligns with Testability principle  ║
+║   ✅ tasks-template.md - Test-first task structure aligns with principles     ║
+║                                                                                ║
+║ Follow-up TODOs: None                                                          ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+-->
+
+# Specit Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Testability
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All code MUST be designed for testability from inception. This is non-negotiable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- **Test-First Development**: Tests MUST be written before implementation code. The Red-Green-Refactor cycle is strictly enforced.
+- **Independent Testability**: Every module, function, and component MUST be testable in isolation without requiring complex setup or external dependencies.
+- **Clear Test Boundaries**: Unit tests MUST verify single units of behavior; integration tests MUST verify component interactions; contract tests MUST verify API boundaries.
+- **Deterministic Tests**: All tests MUST produce consistent results. Flaky tests MUST be fixed immediately or removed.
+- **Coverage Expectations**: Critical paths MUST have test coverage. New code MUST not decrease overall coverage metrics.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Testable code is inherently more modular, loosely coupled, and maintainable. Test-first development catches design issues early and serves as living documentation.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Readability
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Code MUST be written for humans first, machines second. Clarity is paramount.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Self-Documenting Code**: Names MUST clearly convey intent. Functions MUST do what their names say.
+- **Naming Conventions**: Variables, functions, and classes MUST have descriptive, unambiguous names. Abbreviations MUST be avoided unless universally understood.
+- **Function Size**: Functions MUST do one thing well. If a function requires extensive comments to explain, it MUST be refactored.
+- **Consistent Style**: Code MUST follow established project style guides. Formatting MUST be automated and enforced.
+- **Comments for Why, Not What**: Comments MUST explain reasoning and context, not restate what code does.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Code is read far more often than written. Readable code reduces cognitive load, accelerates onboarding, and minimizes bugs from misunderstanding.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Code Quality
+
+All code MUST meet measurable quality standards enforced through automation.
+
+- **Static Analysis**: Linting and type checking MUST pass with zero warnings before merge.
+- **No Dead Code**: Unused code, commented-out blocks, and unreachable paths MUST be removed.
+- **Error Handling**: All error conditions MUST be handled explicitly. Silent failures are forbidden.
+- **Dependency Hygiene**: Dependencies MUST be minimal, vetted, and kept up-to-date. Unused dependencies MUST be removed.
+- **Consistent Patterns**: Architectural patterns MUST be applied consistently across the codebase.
+
+**Rationale**: Automated quality enforcement catches issues early, reduces review burden, and maintains codebase health over time.
+
+### IV. Simplicity
+
+The simplest solution that meets requirements MUST be preferred. Complexity requires justification.
+
+- **YAGNI**: Features MUST NOT be implemented until actually needed. Speculative generalization is forbidden.
+- **Single Responsibility**: Each module, class, and function MUST have exactly one reason to change.
+- **Minimal Abstraction**: Abstractions MUST earn their complexity. Premature abstraction is as harmful as premature optimization.
+- **Explicit Over Implicit**: Behavior MUST be obvious from reading the code. Magic and hidden side effects are forbidden.
+- **Delete Before Add**: Before adding new code, evaluate if existing code can be simplified or removed.
+
+**Rationale**: Simple systems are easier to understand, test, debug, and extend. Complexity compounds over time and slows development velocity.
+
+## Quality Gates
+
+All changes MUST pass these gates before merge:
+
+1. **Automated Checks**: All linting, type checking, and formatting checks MUST pass.
+2. **Test Suite**: All existing tests MUST pass. New functionality MUST include tests.
+3. **Code Review**: Changes MUST be reviewed for adherence to these principles.
+4. **Documentation**: Public APIs and significant changes MUST be documented.
+
+**Complexity Justification**: Any deviation from simplicity principles MUST be documented with:
+- The specific requirement driving the complexity
+- Alternatives considered and why they were rejected
+- Plan for future simplification if applicable
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and conventions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**:
+1. Proposed changes MUST be documented with rationale
+2. Changes MUST be reviewed and approved
+3. Migration plan MUST accompany breaking changes
+4. Version MUST be incremented according to semantic versioning
+
+**Versioning Policy**:
+- MAJOR: Backward-incompatible principle changes or removals
+- MINOR: New principles added or existing principles materially expanded
+- PATCH: Clarifications, wording improvements, non-semantic refinements
+
+**Compliance**: All code reviews MUST verify compliance with these principles. Violations MUST be addressed before merge or explicitly justified in the Complexity Justification section.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-11 | **Last Amended**: 2026-01-11
